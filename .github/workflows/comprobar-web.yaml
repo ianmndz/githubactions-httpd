@@ -42,6 +42,7 @@ jobs:
         - name: Comprobar contenido de la página
           run: |
             grep -q "Mi primera automatización" respuesta.html
+          
             echo "La página web funciona correctamente"
         - name: Eliminar contenedor
           if: always()
