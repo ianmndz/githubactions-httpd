@@ -45,6 +45,6 @@ jobs:
             echo "La página web funciona correctamente"
         - name: Eliminar contenedor
           if: always()
-          run: docker rm -f web-test \\ true     
+          run: docker rm -f web-test || true     
 
         
