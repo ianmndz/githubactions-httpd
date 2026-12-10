@@ -32,7 +32,7 @@ jobs:
 
         - name: comprobar que apache funciona
           run: |
-            curl --retry 10\
+            curl --retry 10 \
             --retry-connrefused \
             --retry-delay 2 \
             --fail \
