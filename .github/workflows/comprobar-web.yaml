@@ -39,10 +39,10 @@ jobs:
             http://localhost:8090/ \
             -o respuesta.html
 
-        - name: Comprobar el contenido de la pagina
+        - name: Comprobar contenido de la página
           run: |
-              grep -q "Mi primera automatización" respuesta.html
-              echo "La pagina web funciona correctamente"
+            grep -q "Mi primera automatización" respuesta.html
+            echo "La página web funciona correctamente"
         - name: Eliminar contenedor
           if: always()
           run: docker rm -f web-test \\ true     
