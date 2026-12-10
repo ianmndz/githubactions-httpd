@@ -18,20 +18,20 @@ on:
         runs-on: ubuntu-latest
 
         steps:
-            -name: descargar el repositorio
-             uses: actions/checkout@v6
+            - name: descargar el repositorio
+              uses: actions/checkout@v6
 
-            -name: descargar la imagen de apache
-             run: docker pull httpd:2.4
+            - name: descargar la imagen de apache
+              run: docker pull httpd:2.4
 
-            -name: crear un contenedor de apache
-            run: 
-            docker run -d --name web-test -p 8090:80 \
-            -v "$GITHUB_WORKSPACE:/usr/local/apache2/htdocs/:ro" \
-            httpd:2.4
+            - name: crear un contenedor de apache
+              run: | 
+               docker run -d --name web-test -p 8090:80 \
+               -v "$GITHUB_WORKSPACE:/usr/local/apache2/htdocs/:ro" \
+               httpd:2.4
 
-            -name: comprobar que apache funciona
-            run: |
+            - name: comprobar que apache funciona
+              run: |
                curl --retry 10\
                --retry-connrefused \
                --retry-delay 2 \
@@ -39,12 +39,12 @@ on:
                 http://localhost:8090/ \
                 -o respuesta.html
 
-            -name: Comprobar el contenido de la pagina
-             run: \
+            - name: Comprobar el contenido de la pagina
+              run: \
                  grep -q "Mi primera automatización" respuesta .html
                  echo "La pagina web funiona correctamente"
-            -name: Eliminar contenedor
-             if: always()
-             run:docker rm -f web-test \\ true     
+            - name: Eliminar contenedor
+              if: always()
+              run: docker rm -f web-test \\ true     
 
         
